@@ -71,7 +71,12 @@ jobs:
       - if: ${{ runner.os != 'Windows' }}
         name: Install Just for Unix
         run: src/install/just.sh --global
-      - name: Run CI workflow commands
+      - if: ${{ runner.os == 'Windows' }}
+        name: Run CI workflow commands
+        run: just ci
+        shell: powershell
+      - if: ${{ runner.os != 'Windows' }}
+        name: Run CI workflow commands
         run: just ci
       - if: ${{ always() && inputs.debug }}
         name: Launch Tmate session if debug enabled

@@ -7,7 +7,7 @@
 python-version = "3.11"
 
 [rules]
-unresolved-import = "ignore"
+import-not-found = "ignore"
 
 [terminal]
 error-on-warning = true

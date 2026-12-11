@@ -358,7 +358,7 @@ def --wrapped main [
 ] {
     $env.NU_LOG_LEVEL = $log_level | str uppercase
     if $version {
-        print "Vimu 0.1.7"
+        print "Vimu 0.1.8"
     } else if $args == ["-h"] or $args == ["--help"] {
         (
             print
@@ -1170,11 +1170,11 @@ def setup-guest [] {
 # https://github.com/topgrade-rs/topgrade/blob/main/config.example.toml.
 
 [misc]
+ask_retry = false
 assume_yes = true
 disable = ["certbot", "containers", "gem", "git_repos", "helm", "ruby_gems", "uv"]
-no_retry = true
 notify_each_step = false
-skip_notify = true
+notify_end = "never"
 '
     | str trim --left
     | save --force $"($nu.home-dir)/.config/topgrade.toml"
